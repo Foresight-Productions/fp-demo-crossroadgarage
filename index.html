@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<!--
+Crossroad Garage, Ellensburg WA. Spec demo by Foresight Productions.
+Idea: the name is the picture. REPAIR drives in on one road, PARTS on the other, and they meet on the letter they share.
+Motion verb: cross. Words travel their own road and lock at the center like a crossword.
+Signature moment: the two words slide in under their own light, the camera lifts off the road, and both lock on the A.
+Material: night asphalt and road paint, drawn by a small shader. Their truck pictures are maker cutouts, so none are used.
+Font: Tomorrow, 500 to 800.
+Color strategy: road black, then whole sections of diesel yellow and taillight red.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossroad Garage | Diesel repair and parts in Ellensburg, WA</title>
+<meta name="description" content="Diesel performance and repair in Ellensburg, with parts for Power Stroke, Cummins and Duramax trucks by engine and year. Call (509) 306-9577.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#14161a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crossroad Garage">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://foresight-productions.github.io/fp-demo-crossroadgarage/">
+<meta property="og:title" content="Crossroad Garage | Diesel repair and parts in Ellensburg, WA">
+<meta property="og:description" content="Diesel performance and repair in Ellensburg, with parts for Power Stroke, Cummins and Duramax trucks by engine and year.">
+<meta property="og:image" content="https://foresight-productions.github.io/fp-demo-crossroadgarage/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words REPAIR and PARTS crossing on a night road and sharing the letter A">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Crossroad Garage | Diesel repair and parts in Ellensburg, WA">
+<meta name="twitter:description" content="Diesel performance and repair in Ellensburg, with parts for Power Stroke, Cummins and Duramax trucks.">
+<meta name="twitter:image" content="https://foresight-productions.github.io/fp-demo-crossroadgarage/assets/og.jpg">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="assets/t800.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["AutoRepair","AutoPartsStore"],"name":"Crossroad Garage, LLC","telephone":"+1-509-306-9577","email":"sales@crossroadgaragellc.com","url":"https://foresight-productions.github.io/fp-demo-crossroadgarage/","image":"https://foresight-productions.github.io/fp-demo-crossroadgarage/assets/og.jpg","address":{"@type":"PostalAddress","streetAddress":"1607 W. Dolarway Road, Building 1","addressLocality":"Ellensburg","addressRegion":"WA","postalCode":"98926","addressCountry":"US"},"sameAs":["https://www.facebook.com/crossroadgaragellc","https://www.instagram.com/crossroadgaragellc"]}</script>
+<script>document.documentElement.className=matchMedia('(prefers-reduced-motion:reduce)').matches?'js':'js cine'</script>
+<style>
+@font-face{font-family:Tom;src:url(assets/t500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Tom;src:url(assets/t700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Tom;src:url(assets/t800.woff2) format('woff2');font-weight:800;font-display:swap}
+:root{--road:oklch(.185 .008 262);--road2:oklch(.255 .01 262);--line:oklch(.44 .012 262);--paint:oklch(.955 .008 100);--mut:oklch(.8 .01 262);--yel:oklch(.86 .172 92);--yel2:oklch(.79 .165 86);--red:oklch(.5 .195 27);--red2:oklch(.42 .17 27);--ink:oklch(.2 .02 80);--pad:clamp(18px,4.4vw,80px);--e:cubic-bezier(.2,.75,.2,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:64px;background:var(--road)}
+body{margin:0;overflow-x:clip;font:500 1.08rem/1.52 Tom,system-ui,sans-serif;color:var(--paint);background:var(--road);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd,figure,fieldset{margin:0;padding:0;border:0}ul{list-style:none}a{color:inherit;text-underline-offset:.2em}
+button,input,textarea{font:inherit;color:inherit;border-radius:0}button{cursor:pointer}[hidden]{display:none!important}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(2.2rem,5.2vw,5rem)}h3{font-size:clamp(1.35rem,2vw,1.9rem);line-height:1.1}
+.tel{white-space:nowrap}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}::selection{background:var(--yel);color:var(--ink)}
+.skip{position:absolute;left:12px;top:-90px;z-index:99;background:var(--yel);color:var(--ink);padding:.8rem 1.2rem}.skip:focus{top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 1.4rem;border:0;background:var(--yel);color:var(--ink);font-weight:700;line-height:1.1;text-align:center;text-decoration:none;transition:background .2s,color .2s}.btn:hover{background:var(--paint)}
+.btn.dk{background:var(--road);color:var(--paint)}.btn.dk:hover{background:var(--red2)}
+.lnk{display:inline-flex;align-items:center;min-height:48px;font-weight:700;text-decoration-thickness:2px}.lnk:hover{text-decoration-thickness:4px}
+
+#nav{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 var(--pad);background:var(--road)}
+.brand{flex:none;display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:1.28rem;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.nav-links{display:flex;align-items:center;gap:clamp(.9rem,2.1vw,2.1rem)}.nav-links a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;text-decoration:none;font-weight:500}.nav-links a:hover{text-decoration:underline}.nav-links .tel{font-weight:700;color:var(--yel)}
+.nav-toggle,.bar{display:none}
+
+/* the crossing */
+.scene{position:relative;height:100svh;min-height:600px;overflow:hidden;overflow:clip;background:var(--road)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.xw{position:absolute;display:none}
+h1{position:absolute;left:var(--pad);bottom:clamp(28px,6svh,64px);width:min(35vw,60svh);font-size:min(4.5vw,7.6svh);line-height:1.02}
+.start{position:absolute;right:var(--pad);bottom:clamp(28px,6svh,64px);width:min(27.5vw,25rem)}.start p{font-size:clamp(1rem,1.2vw,1.25rem);line-height:1.42}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.2rem;margin-top:1rem}
+@media(max-width:768px),(max-aspect-ratio:1/1){h1{top:calc(64px + 2.6svh);bottom:auto;right:var(--pad);width:auto;font-size:min(10.6vw,5.6svh)}.start{left:0;right:0;bottom:0;width:auto;padding:1rem var(--pad) max(1rem,env(safe-area-inset-bottom));background:var(--road)}.start .acts{margin-top:.7rem;gap:.3rem 1.1rem}.start .btn{padding:0 1.1rem;min-height:52px}}
+.cine #top{height:280svh}.cine .scene{position:sticky;top:0}.cine .start{will-change:transform}
+html:not(.gl) canvas{visibility:hidden}
+@media(max-width:768px),(max-aspect-ratio:1/1){.scene::after{content:"";position:absolute;left:0;right:0;top:0;height:27svh;background:linear-gradient(oklch(.13 .008 262/.86) 62%,transparent);pointer-events:none}h1{z-index:2}}
+/* no motion or no shader: the finished crossing, set in type */
+html:not(.gl) .xw{display:grid;left:50%;top:calc(64px + 5svh);transform:translateX(-50%);grid-template-columns:repeat(6,1fr);width:min(88vw,900px);font-weight:800;font-size:min(16vw,17svh);line-height:.92;text-align:center;color:oklch(.62 .22 28)}html:not(.gl) .xw i{font-style:normal}html:not(.gl) .xw .p{color:var(--yel);grid-column:4}html:not(.gl) .xw .a{color:var(--paint)}
+html.cine:not(.gl) .xw{display:none}
+@media(max-width:768px),(max-aspect-ratio:1/1){html:not(.gl) .xw{top:calc(64px + 21svh);font-size:min(18vw,8.6svh)}}
+html:not(.js) .nav-toggle{display:none!important}
+
+section{padding:clamp(3.2rem,7vw,7rem) var(--pad)}
+/* what are you driving */
+#truck{background:var(--yel);color:var(--ink)}#truck .hd{display:grid;gap:.8rem 3rem}
+.makes{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.4rem}.makes label{position:relative;display:inline-flex;align-items:center;min-height:52px;padding:.3rem 1.15rem;border:3px solid var(--ink);font-weight:700;cursor:pointer;transition:background .2s,color .2s}.makes input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}.makes label:has(:checked){background:var(--ink);color:var(--yel)}.makes label:has(:focus-visible){outline:3px solid var(--red2);outline-offset:3px}
+.yr{margin-top:1.6rem}.yr output,.yr .yy{display:block;font-weight:800;font-size:min(30.8vw,24rem);line-height:.8;letter-spacing:-.065em;font-variant-numeric:tabular-nums;margin-left:-.04em}
+@media(min-width:900px){.yr .yy{font-size:min(20.5vw,23rem)}}
+.yr label{display:block;font-weight:700}
+.lane{position:relative;margin-top:1.3rem;height:76px;background:var(--road)}
+.lane::before{content:"";position:absolute;left:0;right:0;top:35px;height:6px;background:repeating-linear-gradient(90deg,var(--paint) 0 34px,transparent 34px 62px)}
+.lane input{position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:grab;touch-action:pan-y}
+.lane input::-webkit-slider-thumb{-webkit-appearance:none;width:64px;height:60px;border:0;background:linear-gradient(90deg,var(--red) 0 14px,var(--yel) 14px)}.lane input::-moz-range-thumb{width:64px;height:60px;border:0;border-radius:0;background:linear-gradient(90deg,var(--red) 0 14px,var(--yel) 14px)}
+.lane:has(:focus-visible){outline:3px solid var(--red2);outline-offset:4px}.lane input:focus-visible{outline:0}
+.ends{display:flex;justify-content:space-between;font-weight:700;margin-top:.4rem}
+.fit{margin-top:1.4rem;min-height:4.6em}.fit h3{font-size:clamp(1.7rem,3.6vw,3.4rem);line-height:1.04;letter-spacing:-.035em}.fit h3+h3{margin-top:.25em}.fit p{margin-top:.6rem;max-width:46em}
+#truck .acts{margin-top:1.1rem}
+@media(min-width:1000px){#truck{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(2rem,4vw,5rem)}#truck>*{grid-column:1/-1}.yr{display:contents}.yr>*{grid-column:1/-1}#truck .yy{grid-column:1;grid-row:3;margin-top:1.6rem}#truck .fit{grid-column:2;grid-row:3;align-self:end;margin:0;min-height:0}.yr label{margin-top:1.3rem}.lane{margin-top:.6rem}.fit h3{font-size:clamp(1.9rem,2.9vw,3.2rem)}}
+
+/* two roads */
+#roads{padding:0;display:grid}.rd{padding:clamp(2.6rem,5.5vw,5.5rem) var(--pad)}.rd h2{margin-bottom:1rem}.rd p{max-width:35em}.rd p+p{margin-top:.8rem}
+.rp{background:var(--red)}.pt{background:var(--road2)}
+.shelf{margin-top:1.3rem;border-top:3px solid var(--yel)}.shelf a{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:54px;padding:.5rem 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700}.shelf a span{font-weight:500;color:var(--mut);text-align:right}.shelf a:hover{color:var(--yel)}
+@media(min-width:900px){#roads{grid-template-columns:1fr 1.25fr}}
+
+/* brands cross */
+#brands{overflow:hidden;overflow:clip;padding-inline:0;background:var(--road)}#brands h2,#brands>p{padding:0 var(--pad)}#brands>p{margin-top:1rem;max-width:calc(38em + var(--pad))}
+.rows{position:relative;margin:clamp(2rem,4vw,4rem) 0 clamp(.5rem,1vw,1rem)}.row{white-space:nowrap;font-weight:800;letter-spacing:-.03em;font-size:clamp(2rem,4.6vw,4.4rem);line-height:1.5;width:max-content}.row:nth-child(odd){color:var(--yel)}.row:nth-child(even){color:var(--paint)}.row span{margin-right:.9em}
+html:not(.cine) .row{white-space:normal;width:auto;padding:0 var(--pad);font-size:1.5rem}
+
+/* contact */
+#contact{background:var(--yel);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr);gap:2rem clamp(2rem,6vw,7rem);padding-bottom:1.2rem}
+#contact .call{display:inline-block;font-weight:800;margin-top:.8rem;font-size:min(10.7vw,6rem);line-height:1;letter-spacing:-.05em;text-decoration-thickness:.05em;text-underline-offset:.12em;padding:.12em 0 .2em}
+#contact dl{margin-top:1rem;display:grid;gap:.8rem}#contact dt{font-weight:700}#contact dd a{display:inline-flex;min-height:44px;align-items:center;overflow-wrap:anywhere}
+form{padding:clamp(1.2rem,2.2vw,2rem);background:var(--road);color:var(--paint);align-self:start}form label{display:block;font-weight:700;margin-bottom:.3rem}form div+div{margin-top:.9rem}
+form input,textarea{width:100%;min-height:52px;padding:.7rem .8rem;border:2px solid oklch(.62 .012 262);background:var(--road2)}textarea{min-height:128px;resize:vertical;display:block}form .btn{width:100%;margin-top:1.1rem}.note{min-height:1.5em;margin-top:.7rem;font-weight:700}
+footer.foot{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.2rem 1.6rem;padding-top:.8rem;border-top:3px solid var(--ink)}.foot a{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:900px){#contact{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}#contact .call{font-size:min(6.1vw,6.4rem)}}
+
+@media(min-width:769px) and (max-width:1000px){.nav-links a:nth-child(4){display:none}}
+@media(max-width:768px){
+.nav-toggle{display:inline-grid;place-items:center;width:48px;height:48px;padding:0;margin-right:-10px;border:0;background:none;position:relative;z-index:70}.nav-toggle span{grid-area:1/1;width:28px;height:3px;background:currentColor;transition:transform .35s}.nav-toggle span:first-child{transform:translateY(-5px)}.nav-toggle span:last-child{transform:translateY(5px)}#nav.open .nav-toggle span:first-child{transform:rotate(45deg)}#nav.open .nav-toggle span:last-child{transform:rotate(-45deg)}#nav.open .brand{position:relative;z-index:70}
+#nav .nav-links{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:flex-start;justify-content:center;gap:.3rem;padding:84px var(--pad) 40px;background:var(--road);overflow-y:auto}#nav.open .nav-links{display:flex}#nav .nav-links a{min-height:58px;font-weight:800;font-size:1.9rem;letter-spacing:-.03em}
+.bar{position:fixed;z-index:40;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1.3fr;padding-bottom:env(safe-area-inset-bottom);background:var(--road);color:var(--paint);transition:transform .4s,visibility .4s}.bar a{display:flex;align-items:center;justify-content:center;min-height:56px;text-decoration:none;font-weight:700}.bar a:first-child{background:var(--red)}.bar a:last-child{background:var(--yel);color:var(--ink)}.js .bar.off{transform:translateY(110%);visibility:hidden}html:not(.js) .bar{position:static}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#truck">Skip to your truck</a>
+<nav id="nav" aria-label="Main">
+<a class="brand" href="#top">Crossroad Garage</a>
+<button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+<div class="nav-links" id="links"><a href="#truck">Your truck</a><a href="#repair">Repair</a><a href="#parts">Parts</a><a href="#brands">Brands</a><a href="#contact">Contact</a><a class="tel" href="tel:+15093069577">509-306-9577</a></div>
+</nav>
+<main>
+<div id="top"><div class="scene">
+<canvas aria-hidden="true"></canvas>
+<div class="xw" aria-hidden="true"><i class="p">P</i><i style="grid-column:1">R</i><i>E</i><i>P</i><i class="a">A</i><i>I</i><i>R</i><i class="p">R</i><i class="p">T</i><i class="p">S</i></div>
+<h1>Diesel repair and parts in Ellensburg.</h1>
+<div class="start"><p>We fix trucks here and sell the parts for them, sorted by engine and year.</p><div class="acts"><a class="btn" href="#truck">Find your truck</a><a class="lnk tel" href="tel:+15093069577">509-306-9577</a></div></div>
+</div></div>
+
+<section id="truck" aria-labelledby="h-tr">
+<h2 id="h-tr">What are you driving?</h2>
+<fieldset class="makes"><legend class="skip">Engine family</legend><label><input type="radio" name="mk" value="ps" checked><span>Ford Power Stroke</span></label><label><input type="radio" name="mk" value="cu"><span>Cummins</span></label><label><input type="radio" name="mk" value="du"><span>GMC/Chevy Duramax</span></label></fieldset>
+<div class="yr"><p class="yy" id="yy" aria-hidden="true">2011</p>
+<label for="year">Slide to your year</label><div class="lane"><input type="range" id="year" min="1999" max="2026" value="2011" step="1"></div><div class="ends" aria-hidden="true"><span id="lo">1999</span><span id="hi">2026</span></div></div>
+<div class="fit" aria-live="polite"><div id="fit"><h3>2011 to 2016 6.7L Power Stroke</h3></div><p>Slide across the years to see which engine our parts shelves list for it.</p></div>
+<div class="acts"><a class="btn dk" id="fixit" href="#contact">Get it fixed</a><a class="lnk" id="shopit" href="https://www.crossroadgaragellc.com/powerstroke.html" target="_blank" rel="noopener">Shop Power Stroke parts</a></div>
+</section>
+
+<div id="roads">
+<section class="rd rp" id="repair" aria-labelledby="h-rp" style="padding-block:clamp(2.6rem,5.5vw,5.5rem)"><h2 id="h-rp">Bring it in.</h2><p>Diesel performance and repair, plus the preventative care that keeps you on the road.</p><p>Tell us the truck, the year and what it’s doing. If you have codes or a noise, put that in too.</p><div class="acts"><a class="btn" href="#contact" data-fill="My truck needs work. Year and engine: ">Book a repair</a><a class="lnk tel" href="tel:+15093069577">Or call us</a></div></section>
+<section class="rd pt" id="parts" aria-labelledby="h-pt" style="padding-block:clamp(2.6rem,5.5vw,5.5rem)"><h2 id="h-pt">Or do it yourself.</h2><p>Turbos, transmissions, brakes, intakes, exhaust, suspension, gauges and wheels. Monthly payments through Affirm.</p>
+<div class="shelf"><a href="https://www.crossroadgaragellc.com/powerstroke.html" target="_blank" rel="noopener">Power Stroke<span>7.3, 6.0, 6.4, 6.7</span></a><a href="https://www.crossroadgaragellc.com/cummins.html" target="_blank" rel="noopener">Cummins<span>5.9, 6.7, 5.0</span></a><a href="https://www.crossroadgaragellc.com/duramax.html" target="_blank" rel="noopener">Duramax<span>LB7 to L5P</span></a><a href="https://www.crossroadgaragellc.com/gas-vehicles.html" target="_blank" rel="noopener">Gas rigs<span>Jeep, Toyota, Bronco, 1500s</span></a><a href="https://www.crossroadgaragellc.com/our-catalog.html" target="_blank" rel="noopener">Big rigs<span>Cat, Paccar, Detroit</span></a><a href="https://www.crossroadgaragellc.com/Lighting-9496.html" target="_blank" rel="noopener">Lighting<span>AlphaRex and more</span></a></div>
+<p style="margin-top:1.1rem">First order? Join the email list on our store and we’ll send a code for free standard shipping. Freight fees on large items still apply.</p></section>
+</div>
+
+<section id="brands" aria-labelledby="h-br">
+<h2 id="h-br">Names you’ll know.</h2>
+<div class="rows"><p class="row"><span>Banks Power</span><span>Fleece Performance</span><span>FASS Fuel Systems</span><span>S&amp;B Filters</span><span>FOX</span><span>Mickey Thompson</span><span>AirDog</span></p><p class="row"><span>SunCoast Diesel</span><span>Air Lift</span><span>Carli Suspension</span><span>Method Race Wheels</span><span>ARP</span><span>Yukon Gear</span><span>BD Diesel</span></p><p class="row"><span>Baja Designs</span><span>Hamilton Cams</span><span>PacBrake</span><span>Edge Products</span><span>Nitto</span><span>Mishimoto</span><span>Valair Clutches</span></p></div>
+</section>
+
+<section id="contact" aria-labelledby="h-con">
+<div><h2 id="h-con">Pull in.</h2><a class="call tel" href="tel:+15093069577">509-306-9577</a>
+<dl><div><dt>Shop</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=1607+W+Dolarway+Road+Ellensburg+WA+98926" target="_blank" rel="noopener">1607 W. Dolarway Road, Building 1, Ellensburg, WA 98926</a></dd></div><div><dt>Email</dt><dd><a href="mailto:sales@crossroadgaragellc.com">sales@crossroadgaragellc.com</a></dd></div><div><dt>Hours</dt><dd>Call before you drive over.</dd></div></dl></div>
+<form novalidate><div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name"></div><div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div><div><label for="f-msg">Truck and trouble</label><textarea id="f-msg" name="msg"></textarea></div><button class="btn" type="submit">Send it to the shop</button><p class="note" role="status"></p></form>
+<footer class="foot"><span>Crossroad Garage, LLC</span><a href="https://www.facebook.com/crossroadgaragellc" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/crossroadgaragellc" target="_blank" rel="noopener">Instagram</a><a href="#top">Back to the crossroad</a></footer>
+</section>
+</main>
+<div class="bar off"><a class="tel" href="tel:+15093069577">Call</a><a href="#truck">Find your truck</a></div>
+<script defer src="assets/lib/gsap.min.js"></script><script defer src="assets/lib/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+var d=document,W=window,R=d.documentElement,$=function(s){return d.querySelector(s)},$$=function(s){return [].slice.call(d.querySelectorAll(s))};
+/* menu */
+var nav=$('#nav'),tg=$('.nav-toggle');function menu(o){nav.classList.toggle('open',o);tg.setAttribute('aria-expanded',o);d.body.style.overflow=o?'hidden':''}
+tg.addEventListener('click',function(){menu(!nav.classList.contains('open'))});$('#links').addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});d.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);tg.focus()}});
+/* phone bar */
+var bar=$('.bar'),near=false;new IntersectionObserver(function(e){near=e[0].isIntersecting;put()},{rootMargin:'0px 0px -14% 0px'}).observe($('#contact'));function put(){bar.classList.toggle('off',near||W.scrollY<innerHeight*.4)}addEventListener('scroll',put,{passive:true});
+/* year to engine: the exact shelves in their store menu */
+var N=2026,E={ps:{t:'Power Stroke',u:'powerstroke',l:[[1999,2003,'7.3L'],[2003,2007,'6.0L'],[2008,2010,'6.4L'],[2011,2016,'6.7L'],[2017,2026,'6.7L']]},
+cu:{t:'Cummins',u:'cummins',l:[[1994,1998,'5.9L 12V'],[1998.5,2002,'5.9L 24V'],[2003,2004,'5.9L 24V'],[2004.5,2007,'5.9L 24V'],[2007.5,2018,'6.7L 24V'],[2016,2019,'5.0L 32V'],[2019,N,'6.7L 24V',1]]},
+du:{t:'Duramax',u:'duramax',l:[[2001,2004,'6.6L LB7'],[2004.5,2005,'6.6L LLY'],[2006,2007,'6.6L LLY/LBZ'],[2007.5,2010,'6.6L LMM'],[2011,2016,'6.6L LML'],[2017,2019,'6.6L L5P'],[2020,N,'6.6L L5P',1]]}};
+var yr=$('#year'),yy=$('#yy'),mk='ps',msg=$('#f-msg'),auto='',truck='';
+function fill(t){if(msg.value===auto){auto=t;msg.value=t}}
+function show(){var y=+yr.value,e=E[mk],h=e.l.filter(function(a){return Math.floor(a[0])<=y&&y<=a[1]});yy.textContent=y;yr.setAttribute('aria-valuetext',y+', '+h.map(function(a){return a[2]+' '+e.t}).join(' or '));
+$('#fit').innerHTML=h.map(function(a,i){return '<h3>'+(i?'or ':'')+a[2]+' '+e.t+', '+a[0]+(a[3]?' and newer':' to '+a[1])+'</h3>'}).join('');truck=y+' '+e.t+(h.length===1?' '+h[0][2]:'');$('#shopit').textContent='Shop '+e.t+' parts';$('#shopit').href='https://www.crossroadgaragellc.com/'+e.u+'.html'}
+function make(){var e=E[mk],lo=Math.floor(e.l[0][0]);yr.min=lo;yr.max=N;$('#lo').textContent=lo;$('#hi').textContent=N;show()}
+$$('[name=mk]').forEach(function(r){r.addEventListener('change',function(){mk=r.value;make()})});yr.addEventListener('input',show);make();
+$('#fixit').addEventListener('click',function(){fill('My '+truck+' needs work. It is ')});
+$$('[data-fill]').forEach(function(a){a.addEventListener('click',function(){fill(a.dataset.fill)})});
+$('form').addEventListener('submit',function(e){e.preventDefault();$('.note').textContent='This is a preview, so the form is not connected yet. Call (509) 306-9577.'});
+/* the crossing */
+if(!R.classList.contains('cine'))return;
+var cv=$('canvas'),gl,P,U={},ok=false,G={},V={p:0},tm=0,last=0,raf=0,seen=true,touch=0;
+function still(){R.classList.remove('cine','gl');$('.start').style.transform=''}
+var FS='precision highp float;uniform vec2 S,C;uniform vec4 K;uniform vec3 G;uniform vec2 A,O;uniform float T,X,D;uniform sampler2D H,W;'+
+'float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}'+
+'float bx(float x,float a,float b,float e){return smoothstep(a-e,a+e,x)*(1.-smoothstep(b-e,b+e,x));}'+
+/* K: focal, distance, sin and cos of the tilt. A: letter spacing across and down. O: how far each word still has to travel */
+'void main(){vec2 s=vec2(gl_FragCoord.x,D-gl_FragCoord.y)*S.x/(D*S.x/S.y)-C;s.y=-s.y;vec3 f=vec3(0.,K.z,-K.w),u=vec3(0.,K.w,K.z),c=vec3(G.xy,0.)-f*K.y,r=f*K.x+vec3(1.,0.,0.)*s.x+u*s.y;'+
+'if(r.z>-1.){gl_FragColor=vec4(.035,.04,.055,1.);return;}float t=-c.z/r.z;vec2 p=(c+r*t).xy;float px=t*(1.+abs(r.y)/max(1.,-r.z)*.6),far=length(p-G.xy);'+
+/* asphalt */
+'float g=mix(.5,n(p*46.)*.55+n(p*97.+3.)*.45,1.-smoothstep(.006,.03,px)),b=n(p*1.3)*.6+n(p*4.7+9.)*.4,sp=pow(h(floor(p*62.)),22.)*smoothstep(.5,.15,length(fract(p*62.)-.5))*1.7*(1.-smoothstep(.004,.016,px));float rw=G.z,ry=abs(p.y),rx=abs(p.x),road=max(1.-smoothstep(rw,rw+.06+px,ry),1.-smoothstep(rw,rw+.06+px,rx));'+
+'vec3 base=mix(vec3(.052,.054,.05)*(.45+b*.9)*(.5+g),vec3(.105,.11,.122)*(.5+g*.95)*(.72+b*.5),road);'+
+/* paint */
+'float w=1.-smoothstep(.12,.75,b*n(p*21.+4.)*1.25),ln=0.,e=.008+px;float ho=step(rw+.2,rx),vo=step(rw+.2,ry);ln=max(ho*bx(ry,rw-.13,rw-.08,e),vo*bx(rx,rw-.13,rw-.08,e));ln=max(ln,max(bx(rx,rw+.24,rw+.4,e)*step(ry,rw-.16),bx(ry,rw+.24,rw+.4,e)*step(rx,rw-.16))*T);ln*=step(max(min(rx,ry),0.),rw);'+
+/* the words lie on the road and light it */
+'vec2 hu=vec2((p.x+O.x+3.5*A.x)/(6.*A.x),.5-p.y/2.),wu=vec2(.5+p.x/2.,(1.5*A.y-p.y+O.y)/(5.*A.y));vec2 hp=vec2((hu.x*6.+1.)/8.,hu.y),wp=vec2(wu.x,(wu.y*5.+1.)/7.);'+
+'vec4 ha=texture2D(H,clamp(hp,0.,1.)),wa=texture2D(W,clamp(wp,0.,1.));float he=step(abs(hp.x-.5),.5)*step(abs(hp.y-.5),.5),we=step(abs(wp.x-.5),.5)*step(abs(wp.y-.5),.5);ha*=he;wa*=we;'+
+'vec3 red=vec3(1.,.1,.06),yel=vec3(1.,.77,.1);float hx=-O.x,wy=O.y;vec2 q=p-vec2(hx-.5*A.x,0.),v=p-vec2(0.,wy-1.*A.y);'+
+'float gh=exp(-pow(q.y/.95,2.))*exp(-pow(max(0.,abs(q.x)-2.6*A.x)/1.1,2.)),gv=exp(-pow(v.x/.95,2.))*exp(-pow(max(0.,abs(v.y)-2.1*A.y)/1.1,2.));'+
+/* beams ahead of each word while it moves */
+'vec2 bh=p-vec2(hx+2.9*A.x,0.),bv=vec2(p.x,p.y-(wy+1.7*A.y));float mh=smoothstep(0.,1.2,O.x),mv=smoothstep(0.,1.2,-O.y);float ch=mh*smoothstep(-.1,.5,bh.x)*exp(-bh.x*.17)*exp(-pow(bh.y/(.42+max(0.,bh.x)*.17),2.)),cv=mv*smoothstep(-.1,.5,bv.y)*exp(-bv.y*.17)*exp(-pow(bv.x/(.42+max(0.,bv.y)*.17),2.));'+
+'vec3 li=vec3(.5,.56,.72)*.62*exp(-far*far*.012)+red*(gh*1.7+ha.g*2.4)+yel*(gv*1.35+wa.g*2.)+vec3(1.,.9,.68)*(ch*7.+cv*7.)+vec3(1.,.95,.85)*X*3.*exp(-dot(p,p)*.35);'+
+'vec3 o=base*li;o+=mix(o,vec3(.62,.62,.58)*li*.5,1.)*ln*w*1.1;o+=vec3(1.)*sp*li*.22*road;'+
+'float both=ha.r*wa.r*(1.-smoothstep(0.,.25,O.x-O.y));vec3 hc=mix(vec3(1.,.13,.09),vec3(1.,.3,.2),smoothstep(.55,1.,ha.b)),wc=mix(vec3(1.,.79,.08),vec3(1.,.9,.4),smoothstep(.55,1.,wa.b));float wear=.9+.1*g;float lk=1.-smoothstep(0.,.25,O.x-O.y);o=mix(o,hc*wear,ha.r*(1.-(1.-lk)*smoothstep(.12,.4,wa.g)));o=mix(o,wc*wear,wa.r);o=mix(o,vec3(1.,.97,.9),both);o+=vec3(1.,.95,.8)*X*max(ha.r,wa.r)*.25;'+
+'o*=1.-.75*smoothstep(7.,26.,far);gl_FragColor=vec4(pow(o,vec3(.92)),1.);}';
+function on(){gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});if(!gl)return false;function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:(W.__e=gl.getShaderInfoLog(o),null)}
+var a=sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'),b=sh(gl.FRAGMENT_SHADER,FS);if(!a||!b)return false;P=gl.createProgram();gl.attachShader(P,a);gl.attachShader(P,b);gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))return false;gl.useProgram(P);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);var l=gl.getAttribLocation(P,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+['S','C','K','G','A','O','T','X','D'].forEach(function(n){U[n]=gl.getUniformLocation(P,n)});['H','W'].forEach(function(n,i){gl.uniform1i(gl.getUniformLocation(P,n),i)});return true}
+/* each word on its own strip: red channel the letter, green its glow, blue the core */
+function strip(i,word,cw,ch,vert,z){var L=word.length,c=d.createElement('canvas'),x;c.width=vert?cw*2:cw*(L+2);c.height=vert?ch*(L+2):ch*2;x=c.getContext('2d');x.fillStyle='rgb(0 0 0)';x.fillRect(0,0,c.width,c.height);x.textAlign='center';x.textBaseline='alphabetic';x.globalCompositeOperation='lighter';
+var cell=vert?cw:ch,fs=cell*1.26*z;x.font='800 '+fs+'px Tom';function each(f){for(var k=0;k<L;k++){var cx=vert?cw:cw*(k+1.5),cy=vert?ch*(k+1.5):ch;f(word[k],cx,cy+fs*.355)}}
+x.fillStyle='rgb(0 90 0)';x.shadowColor='rgb(0 210 0)';x.shadowBlur=cell*.34;each(function(l,a,b){x.fillText(l,a,b)});x.shadowBlur=0;x.shadowColor='transparent';x.fillStyle='rgb(255 0 120)';each(function(l,a,b){x.fillText(l,a,b)});
+gl.activeTexture(gl.TEXTURE0+i);G['t'+i]=G['t'+i]||gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,G['t'+i]);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(function(w){gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE)});gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)}
+function size(){var sc=$('.scene'),w=sc.clientWidth,h=sc.clientHeight,tall=w<769||w<h,dpr=Math.min(W.devicePixelRatio||1,w<769?1.5:1.6);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);gl.viewport(0,0,cv.width,cv.height);
+var ax,ay=1,unit;if(tall){var top=$('h1').offsetTop+$('h1').offsetHeight+20,bot=h-(w<769?78:40);unit=Math.min((bot-top)/5.15,(w-22)/5.7);ax=(w-22)/5.9/unit;ay=Math.max(1,Math.min(1.42,(bot-top)/5.2/unit));G.cy=top+unit*ay*1.55}else{unit=(h-64)/5.35;ax=Math.min(1.5,(w-w*.075)/6/unit);G.cy=64+(h-64)*.297}
+G.cx=w/2+.5*ax*unit;G.w=w;G.h=h;G.tall=tall;G.ax=ax;G.ay=ay;G.unit=unit;G.f=h*1.15;
+var px=Math.min(256,Math.round(unit*dpr));strip(0,'REPAIR',Math.round(px*ax),px,false,Math.min(1,ax*.97));strip(1,'PARTS',px,Math.round(px*ay),true,Math.min(1,ax*.97));
+gl.uniform2f(U.S,w,h);gl.uniform1f(U.D,cv.height);gl.uniform2f(U.A,ax,ay);place()}
+var cl=function(x){return x<0?0:x>1?1:x},io=function(x){return x*x*(3-2*x)};
+function place(){var p=V.p,a=io(cl((p-.04)/.5)),m=1-Math.pow(1-cl((p-.02)/.34),2.3),m2=1-Math.pow(1-cl((p-.3)/.3),2.3);G.tilt=1*(1-a);G.a=a;G.hx=(1-m)*(G.tall?9:13.5);G.wy=-(1-m2)*10;var z=cl((p-.58)/.2);G.x=p<.585?0:Math.exp(-z*4);G.dist=G.f/G.unit*(1-.12*Math.sin(Math.PI*a)+(G.tall?0:.6)*(1-a));
+if(G.tall){var q=cl((p-.08)/.2);$('.start').style.transform='translate3d(0,'+(q*q*110).toFixed(1)+'%,0)'}else $('.start').style.transform='none'}
+function draw(){gl.uniform2f(U.C,G.cx,G.cy);gl.uniform4f(U.K,G.f,G.dist,Math.sin(G.tilt),Math.cos(G.tilt));gl.uniform3f(U.G,0,0,.74);gl.uniform2f(U.O,G.hx,G.wy);gl.uniform1f(U.X,G.x);gl.uniform1f(U.T,1-G.a);gl.drawArrays(gl.TRIANGLES,0,3)}
+/* a still road needs no frames: draw only when the scroll moves it */
+function wake(){if(!raf&&ok&&seen)raf=requestAnimationFrame(function(){raf=0;if(ok&&!d.hidden)draw()})}
+var dom=new Promise(function(r){d.addEventListener('DOMContentLoaded',r)});
+Promise.all([dom,d.fonts.load('800 40px Tom')]).then(function(){
+if(!W.gsap||!W.ScrollTrigger){still();return}
+try{ok=on()}catch(e){ok=false}if(!ok){still();return}
+size();draw();R.classList.add('gl');
+cv.addEventListener('webglcontextlost',function(e){e.preventDefault();ok=false;still();ScrollTrigger.refresh()});
+gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
+gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#top',start:'top top',end:'bottom bottom',scrub:.4,onRefresh:function(){if(ok){size();wake()}}}}).to(V,{p:1,duration:1,onUpdate:function(){if(ok){place();wake()}}});
+new IntersectionObserver(function(e){seen=e[0].isIntersecting;wake()}).observe($('.scene'));d.addEventListener('visibilitychange',wake);
+$$('.row').forEach(function(r,i){gsap.fromTo(r,{x:i%2?function(){return innerWidth-r.offsetWidth-20}:20},{x:i%2?20:function(){return innerWidth-r.offsetWidth-20},ease:'none',scrollTrigger:{trigger:'#brands',start:'top bottom',end:'bottom top',scrub:.5,invalidateOnRefresh:true}})});
+$$('.scene a').forEach(function(a){a.addEventListener('focus',function(){if(a.matches(':focus-visible'))scrollTo({top:0,behavior:'instant'})})});
+},still);
+})();
+</script>
+</body>
+</html>
